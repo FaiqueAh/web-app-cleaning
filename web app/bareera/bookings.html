@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="phone-container">
+
+        <header>
+            <div class="top-bar">
+                <div class="logo">
+                    <h1 onclick="window.location.href='index.html'" style="cursor: pointer;">
+                        <i class="fas fa-arrow-left"></i> My Bookings
+                    </h1>
+                </div>
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Sarah&background=fff&color=d81b60" alt="Profile">
+                </div>
+            </div>
+        </header>
+
+        <main id="app-content">
+            
+            <div class="categories-row" style="margin-top: 10px;">
+                <div class="cat-pill active" onclick="filterBookings('Upcoming', this)">Upcoming</div>
+                <div class="cat-pill" onclick="filterBookings('History', this)">History</div>
+                <div class="cat-pill" onclick="filterBookings('Cancelled', this)">Cancelled</div>
+            </div>
+
+            <div id="booking-container">
+                </div>
+
+        </main>
+
+        <nav class="bottom-nav">
+            <div class="nav-item" onclick="window.location.href='index.html'">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </div>
+
+            <div class="nav-item active">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Bookings</span>
+            </div>
+
+            <div class="nav-item" onclick="window.location.href='chat.html'">
+    <i class="fas fa-comment"></i>
+    <span>Chat</span>
+</div>
+            <div class="nav-item">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </div>
+        </nav>
+
+    </div>
+
+    <script src="bookings.js"></script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bareera Cleaners</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="phone-container">
+
+        <header>
+            <div class="top-bar">
+                <div class="logo">
+                    <h1>Bareera Intl.</h1>
+                    <p>Cleaning Services</p>
+                </div>
+                <div class="user-profile" onclick="toggleProfileMenu()" style="cursor: pointer;">
+                    <img src="https://ui-avatars.com/api/?name=Sarah&background=fff&color=d81b60" alt="Profile">
+                </div>
+
+                <div id="profile-menu" class="screen hidden" style="background: rgba(0,0,0,0.8);">
+                    <div style="background: white; border-radius: 20px 20px 0 0; position: absolute; bottom: 0; width: 100%; padding: 30px;">
+                        <h3>Menu</h3>
+                        
+                        <div class="method-card" onclick="window.location.href='admin.html'">
+                            <div class="method-icon"><i class="fas fa-user-shield"></i></div>
+                            <div class="method-info"><h4>Admin Dashboard</h4><p>Switch to Admin View</p></div>
+                        </div>
+
+                        <div class="method-card" onclick="window.location.href='register.php'">
+                            <div class="method-icon"><i class="fas fa-briefcase"></i></div>
+                            <div class="method-info"><h4>Become a Cleaner</h4><p>Register Services</p></div>
+                        </div>
+
+                        <div class="method-card" onclick="window.location.href='tracking.html'">
+                            <div class="method-icon"><i class="fas fa-map-marked-alt"></i></div>
+                            <div class="method-info"><h4>Track Active Order</h4><p>View Map</p></div>
+                        </div>
+                        
+                        <button class="main-btn outline" onclick="document.getElementById('profile-menu').classList.add('hidden')">Close Menu</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="Search for 'Deep Clean'..." onkeyup="searchCleaners()">
+            </div>
+        </header>
+
+        <main id="app-content">
+            
+            <div class="promo-banner">
+                <div class="promo-text">
+                    <h2>30% OFF</h2>
+                    <p>First Home Clean</p>
+                </div>
+                <div class="promo-icon"><i class="fas fa-sparkles"></i></div>
+            </div>
+
+            <div class="section-header"><h3>Categories</h3></div>
+            <div class="categories-row">
+                <div class="cat-pill active" onclick="filterCleaners('all', this)">All</div>
+                <div class="cat-pill" onclick="filterCleaners('Home Cleaning', this)">Home</div>
+                <div class="cat-pill" onclick="filterCleaners('Office Cleaning', this)">Office</div>
+                <div class="cat-pill" onclick="filterCleaners('Deep Cleaning', this)">Deep Clean</div>
+            </div>
+
+            <div class="section-header"><h3>Top Professionals</h3></div>
+            <div id="cleaners-list" class="cleaners-list"></div>
+
+            <div class="section-header"><h3>Recent Activity</h3></div>
+            <div class="recent-card">
+                <div class="recent-icon"><i class="fas fa-history"></i></div>
+                <div class="recent-info">
+                    <h4>Home Clean - 2 Hrs</h4>
+                    <p>Yesterday • Completed</p>
+                </div>
+                <div class="recent-price">$30</div>
+            </div>
+        </main>
+
+        <div id="booking-screen" class="screen hidden">
+            <div class="booking-header">
+                <button class="icon-btn" onclick="goHome()"><i class="fas fa-arrow-left"></i></button>
+                <h3>Service Details</h3>
+                <button class="icon-btn" id="fav-btn" onclick="toggleFavorite()"><i class="far fa-heart"></i></button>
+            </div>
+
+            <div class="profile-card">
+                <div class="profile-big-icon"><i class="fas fa-user-circle"></i></div>
+                <h2 id="detail-name">Name</h2>
+                <p id="detail-role">Role</p>
+                <div class="rating-row" onclick="openReviews()">
+                    <i class="fas fa-star"></i> <span id="detail-rating">0.0</span> 
+                    <span style="text-decoration: underline; cursor: pointer;">(See Reviews)</span>
+                </div>
+                <h1 id="detail-price" class="big-price">$00/hr</h1>
+            </div>
+
+            <div class="form-container">
+                <h3>Booking Details</h3>
+                
+                <div class="input-group">
+                    <label>Your Address</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-map-marker-alt" style="color: #d81b60; margin-right: 10px;"></i>
+                        <input type="text" id="booking-address" placeholder="House #, Street, City">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="input-group">
+                        <label>Date</label>
+                        <input type="date" id="booking-date">
+                    </div>
+                    <div class="input-group">
+                        <label>Time</label>
+                        <input type="time" id="booking-time">
+                    </div>
+                </div>
+
+                <button class="main-btn" onclick="goToPayment()">Proceed to Payment</button>
+            </div>
+        </div>
+
+        <div id="reviews-screen" class="screen hidden">
+            <div class="booking-header">
+                <button class="icon-btn" onclick="closeReviews()"><i class="fas fa-arrow-left"></i></button>
+                <h3>Reviews</h3>
+                <div></div>
+            </div>
+            <div id="reviews-list" class="reviews-container"></div>
+            <div class="add-review-box">
+                <input type="text" id="new-review-text" placeholder="Write a review...">
+                <button onclick="addReview()">Post</button>
+            </div>
+        </div>
+
+        <div id="payment-method-screen" class="screen hidden">
+            <div class="booking-header">
+                <button class="icon-btn" onclick="backToBooking()"><i class="fas fa-arrow-left"></i></button>
+                <h3>Payment Method</h3>
+                <div></div>
+            </div>
+            <div class="method-list">
+                <div class="method-card" onclick="openCardPayment()">
+                    <div class="method-icon"><i class="fas fa-credit-card"></i></div>
+                    <div class="method-info"><h4>Credit / Debit Card</h4><p>Visa, Mastercard</p></div>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                <div class="method-card" onclick="openWalletPayment()"> 
+                    <div class="method-icon" style="color: green;"><i class="fas fa-wallet"></i></div>
+                    <div class="method-info"><h4>Easypaisa / JazzCash</h4><p>Mobile Wallet</p></div>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </div>
+        </div>
+
+        <div id="payment-screen" class="screen hidden">
+            <div class="booking-header">
+                <button class="icon-btn" onclick="backToMethods()"><i class="fas fa-arrow-left"></i></button>
+                <h3>Card Details</h3>
+                <div></div>
+            </div>
+            <div class="form-container" style="margin-top: 20px;">
+                <div class="input-group"><label>Card Number</label><input type="text" placeholder="0000 0000 0000 0000"></div>
+                <div class="row">
+                    <div class="input-group"><label>Expiry</label><input type="text" placeholder="MM/YY"></div>
+                    <div class="input-group"><label>CVV</label><input type="text" placeholder="123"></div>
+                </div>
+                <button class="main-btn" onclick="processPayment('Credit Card')">Pay & Confirm</button>
+            </div>
+        </div>
+
+        <div id="wallet-screen" class="screen hidden">
+            <div class="booking-header">
+                <button class="icon-btn" onclick="backToMethods()"><i class="fas fa-arrow-left"></i></button>
+                <h3>Easypaisa / JazzCash</h3>
+                <div></div>
+            </div>
+            <div class="form-container" style="margin-top: 20px;">
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <i class="fas fa-mobile-alt" style="font-size: 50px; color: green; background: #e8f5e9; padding: 20px; border-radius: 50%;"></i>
+                </div>
+                <div class="input-group">
+                    <label>Mobile Number</label>
+                    <input type="text" id="wallet-number" placeholder="03XX XXXXXXX">
+                </div>
+                <button class="main-btn" style="background-color: green;" onclick="processWalletPayment()">Pay & Confirm</button>
+            </div>
+        </div>
+
+        <div id="receipt-screen" class="screen hidden">
+            <div class="receipt-paper">
+                <div class="check-icon"><i class="fas fa-check-circle"></i></div>
+                <h2>Payment Successful!</h2>
+                <p>Transaction ID: #883492</p>
+                <hr>
+                <div class="receipt-row"><span>Service:</span><strong id="receipt-service">--</strong></div>
+                <div class="receipt-row"><span>Professional:</span><strong id="receipt-name">--</strong></div>
+                <div class="receipt-row"><span>Date:</span><strong id="receipt-date">--</strong></div>
+                <div class="receipt-row"><span>Time:</span><strong id="receipt-time">--</strong></div>
+                <div class="receipt-row"><span>Method:</span><strong id="receipt-method">--</strong></div>
+                <hr>
+                <div class="receipt-row total"><span>Total Paid:</span><strong id="receipt-price">--</strong></div>
+                <button class="main-btn outline" onclick="goHomeFull()">Back to Home</button>
+            </div>
+        </div>
+
+        <nav class="bottom-nav">
+            <div class="nav-item active" onclick="goHomeFull()">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </div>
+            <div class="nav-item" onclick="window.location.href='bookings.html'">
+                <i class="fas fa-calendar-alt"></i>
+                <span>Bookings</span>
+            </div>
+            <div class="nav-item" onclick="window.location.href='chat.html'">
+                <i class="fas fa-comment"></i>
+                <span>Chat</span>
+            </div>
+            <div class="nav-item" onclick="toggleProfileMenu()"> 
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </div>
+        </nav>
+
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

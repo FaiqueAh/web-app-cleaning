@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Specific Styles for Admin Charts */
+        .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+        .stat-card { background: white; padding: 15px; border-radius: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); text-align: center; }
+        .stat-num { font-size: 24px; font-weight: bold; color: var(--pink-primary); display: block; }
+        .stat-label { font-size: 12px; color: #888; }
+        
+        .chart-container { background: white; padding: 15px; border-radius: 15px; height: 150px; display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 20px; }
+        .bar { width: 15%; background: var(--pink-light); border-radius: 5px; position: relative; }
+        .bar.high { background: var(--pink-primary); }
+        
+        .user-list-item { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee; }
+        .status-badge { padding: 2px 8px; border-radius: 5px; font-size: 10px; }
+        .status-active { background: #e8f5e9; color: green; }
+        .status-pending { background: #fff3e0; color: orange; }
+    </style>
+</head>
+<body>
+    <div class="phone-container">
+        <header style="background: #2c3e50;"> <div class="top-bar">
+                <div class="logo">
+                    <h1 onclick="window.location.href='index.html'" style="cursor: pointer; color: white;">
+                        <i class="fas fa-arrow-left"></i> Admin Panel
+                    </h1>
+                </div>
+                <div class="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=fff&color=2c3e50" alt="Admin">
+                </div>
+            </div>
+        </header>
+
+        <main id="app-content">
+            <div class="section-header"><h3>Overview</h3></div>
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <span class="stat-num">1,240</span>
+                    <span class="stat-label">Total Users</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-num">$15k</span>
+                    <span class="stat-label">Revenue</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-num">58</span>
+                    <span class="stat-label">Active Cleaners</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-num">4.8</span>
+                    <span class="stat-label">Avg Rating</span>
+                </div>
+            </div>
+
+            <div class="section-header"><h3>Weekly Bookings</h3></div>
+            <div class="chart-container">
+                <div class="bar" style="height: 40%;"></div>
+                <div class="bar" style="height: 60%;"></div>
+                <div class="bar high" style="height: 90%;"></div> <div class="bar" style="height: 50%;"></div>
+                <div class="bar" style="height: 70%;"></div>
+                <div class="bar" style="height: 80%;"></div>
+            </div>
+
+            <div class="section-header"><h3>Cleaner Approvals</h3></div>
+            <div class="cleaner-card" style="display: block;">
+                <div class="user-list-item">
+                    <div><strong>Ahmed Raza</strong><br><span style="font-size:10px; color:#888;">ID: #9921 • Driver</span></div>
+                    <span class="status-badge status-active">Approved</span>
+                </div>
+                <div class="user-list-item">
+                    <div><strong>New Cleaner</strong><br><span style="font-size:10px; color:#888;">ID: #9922 • Maid</span></div>
+                    <button style="background:green; color:white; border:none; padding:5px; border-radius:5px; font-size:10px;">Approve</button>
+                </div>
+                <div class="user-list-item" style="border:none;">
+                    <div><strong>Suspicious User</strong><br><span style="font-size:10px; color:#888;">ID: #9923</span></div>
+                    <button style="background:red; color:white; border:none; padding:5px; border-radius:5px; font-size:10px;">Ban</button>
+                </div>
+            </div>
+
+            <button class="main-btn outline" onclick="alert('Report Generated!')">Generate Monthly Report</button>
+        </main>
+    </div>
+</body>
+</html>

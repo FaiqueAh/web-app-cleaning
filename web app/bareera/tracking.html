@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Order</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .map-container {
+            height: 400px;
+            background-color: #e0e0e0;
+            background-image: url('https://upload.wikimedia.org/wikipedia/commons/b/bd/Google_Maps_Logo_2020.svg'); /* Just a placeholder pattern */
+            background-size: cover;
+            position: relative;
+            border-radius: 0 0 20px 20px;
+        }
+        /* Simulated Moving Pin */
+        .map-pin {
+            position: absolute;
+            top: 50%; left: 50%;
+            font-size: 40px; color: var(--pink-primary);
+            animation: movePin 5s infinite alternate ease-in-out;
+        }
+        @keyframes movePin { from { left: 20%; top: 30%; } to { left: 70%; top: 60%; } }
+        
+        .tracking-info { padding: 20px; margin-top: -30px; position: relative; }
+        .driver-card { background: white; padding: 20px; border-radius: 20px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+        .time-badge { background: #333; color: white; padding: 5px 10px; border-radius: 20px; font-size: 12px; position: absolute; top: -15px; right: 20px; }
+    </style>
+</head>
+<body>
+    <div class="phone-container">
+        
+        <div class="map-container">
+            <div class="map-pin"><i class="fas fa-map-marker-alt"></i></div>
+            
+            <button onclick="window.location.href='index.html'" style="position:absolute; top:40px; left:20px; background:white; border:none; width:40px; height:40px; border-radius:50%; box-shadow:0 2px 5px rgba(0,0,0,0.2); cursor:pointer;">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+        </div>
+
+        <main class="tracking-info">
+            <div class="driver-card">
+                <span class="time-badge">Arriving in 5 min</span>
+                <h3>Cleaner on the way!</h3>
+                <p style="color:#888; font-size:12px; margin-bottom:15px;">Your cleaner is reaching your location.</p>
+                
+                <div style="display:flex; align-items:center; border-top:1px solid #eee; padding-top:15px;">
+                    <img src="https://ui-avatars.com/api/?name=Fatima+Ali&background=e91e63&color=fff" style="width:50px; height:50px; border-radius:50%; margin-right:15px;">
+                    <div>
+                        <h4>Fatima Ali</h4>
+                        <div style="color:orange; font-size:12px;">★ 4.8</div>
+                    </div>
+                    <div style="margin-left:auto; display:flex; gap:10px;">
+                        <button onclick="window.location.href='chat.html'" style="width:40px; height:40px; border-radius:50%; border:none; background:#f5f5f5; color:var(--pink-primary); cursor:pointer;"><i class="fas fa-comment"></i></button>
+                        <button onclick="alert('Calling cleaner...')" style="width:40px; height:40px; border-radius:50%; border:none; background:var(--pink-primary); color:white; cursor:pointer;"><i class="fas fa-phone"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top:20px;">
+                <div class="step-item" style="display:flex; gap:15px; margin-bottom:15px; opacity:0.5;">
+                    <i class="fas fa-check-circle" style="color:green;"></i> <span>Booking Confirmed</span>
+                </div>
+                <div class="step-item" style="display:flex; gap:15px; margin-bottom:15px;">
+                    <i class="fas fa-circle" style="color:var(--pink-primary);"></i> <strong>Cleaner on the way</strong>
+                </div>
+                <div class="step-item" style="display:flex; gap:15px; opacity:0.5;">
+                    <i class="fas fa-circle" style="color:#ccc;"></i> <span>Cleaning in Progress</span>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
